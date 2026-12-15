@@ -11,16 +11,16 @@
 <style>
   /* ---------- Palette & tokens ---------- */
   :root{
-    --paper:      #E9E7DE;
-    --paper-card: #F2F1EA;
-    --ink:        #1E2A46;
-    --ink-soft:   #43506E;
-    --muted:      #77809A;
-    --line:       #C9C6B8;
-    --gold:       #B4894A;
-    --gold-soft:  rgba(180,137,74,0.18);
-    --shu:        #C6502E;
-    --focus:      #1E2A46;
+    --paper:      #F3E7E4;
+    --paper-card: #FFFFFF;
+    --ink:        #3E3A33;
+    --ink-soft:   #69625A;
+    --muted:      #8A8178;
+    --line:       #D9CDBE;
+    --gold:       #A24F30;
+    --gold-soft:  rgba(162,79,48,0.15);
+    --shu:        #A24F30;
+    --focus:      #3E3A33;
     --maxw: 720px;
   }
 
@@ -32,9 +32,6 @@
     color:var(--ink);
     font-family:"Inter", system-ui, sans-serif;
     line-height:1.55;
-    background-image:
-      radial-gradient(circle at 18% 12%, rgba(255,255,255,0.35), transparent 40%),
-      radial-gradient(circle at 85% 88%, rgba(30,42,70,0.03), transparent 45%);
   }
 
   .wrap{ max-width:var(--maxw); margin:0 auto; padding:clamp(28px,6vw,72px) clamp(20px,5vw,40px) 96px; }
@@ -267,7 +264,7 @@ const COLLECT_ENDPOINT = ""; // напр. "https://script.google.com/macros/s/AK
 const NEEDS = [
   { key:"life_satisfaction", title:"Задоволеність життям",
     text:"Моє щоденне життя відчувається наповненим, живим і таким, що рухається вперед." },
-  { key:"bright_future", title:"Яскраве майбутнє",
+  { key:"bright_future", title:"Світло майбутнього",
     text:"Я маю на що чекати з нетерпінням і з надією дивлюся на можливості, що попереду." },
   { key:"change_growth", title:"Зміни й зростання",
     text:"Я продовжую відкривати нове й переживати зміни та зростання у своєму житті." },
@@ -283,7 +280,7 @@ const NEEDS = [
     text:"Я відчуваю, що в житті є роль або призначення, яке саме мені належить втілити." },
 ];
 /* Короткі підписи для вершин восьмикутника */
-const SHORT = ["Задоволеність\nжиттям","Яскраве\nмайбутнє","Зміни й\nзростання","Резонанс","Свобода","Само-\nреалізація","Сенс і\nцінність","Призначення"];
+const SHORT = ["Задоволеність\nжиттям","Світло\nмайбутнього","Зміни й\nзростання","Резонанс","Свобода","Само-\nреалізація","Сенс і\nцінність","Призначення"];
 
 /* ---------- Побудова форми ---------- */
 const itemsEl = document.getElementById("items");

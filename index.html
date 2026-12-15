@@ -11,16 +11,16 @@
 <style>
   /* ---------- Palette & tokens ---------- */
   :root{
-    --paper:      #E9E7DE;   /* warm washi ground */
-    --paper-card: #F2F1EA;   /* raised card */
-    --ink:        #1E2A46;   /* 藍 ai — indigo ink */
-    --ink-soft:   #43506E;   /* softened indigo for body */
-    --muted:      #77809A;   /* captions, anchors */
-    --line:       #C9C6B8;   /* hairlines */
-    --gold:       #B4894A;   /* 金 kin — brass, the resonance fill */
-    --gold-soft:  rgba(180,137,74,0.18);
-    --shu:        #C6502E;   /* 朱 shu — vermilion seal */
-    --focus:      #1E2A46;
+    --paper:      #F3E7E4;   /* advent blush ground */
+    --paper-card: #FFFFFF;   /* white sheet */
+    --ink:        #3E3A33;   /* warm brown ink */
+    --ink-soft:   #69625A;   /* softened ink for body */
+    --muted:      #8A8178;   /* captions, anchors */
+    --line:       #D9CDBE;   /* warm hairlines */
+    --gold:       #A24F30;   /* terracotta accent & figure */
+    --gold-soft:  rgba(162,79,48,0.15);
+    --shu:        #A24F30;   /* terracotta */
+    --focus:      #3E3A33;
     --maxw: 720px;
   }
 
@@ -32,10 +32,6 @@
     color:var(--ink);
     font-family:"Inter", system-ui, sans-serif;
     line-height:1.55;
-    /* faint paper texture via layered gradients, no external assets */
-    background-image:
-      radial-gradient(circle at 18% 12%, rgba(255,255,255,0.35), transparent 40%),
-      radial-gradient(circle at 85% 88%, rgba(30,42,70,0.03), transparent 45%);
   }
 
   .wrap{ max-width:var(--maxw); margin:0 auto; padding:clamp(28px,6vw,72px) clamp(20px,5vw,40px) 96px; }
