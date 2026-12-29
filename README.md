@@ -14,7 +14,7 @@ worry about here.
 ## 1. Put it online (GitHub Pages)
 
 1. Create a new repository (e.g. `ikigai-reflection`).
-2. Add `index.html` to the root of the repo.
+2. Add `index.html`, `index_uk.html` and the `assets` folder to the root of the repo.
 3. Go to **Settings → Pages**.
 4. Under **Build and deployment**, set **Source = Deploy from a branch**,
    **Branch = main**, folder **/(root)**, then **Save**.
@@ -23,7 +23,7 @@ worry about here.
 
 That URL is what you share. It works out of the box as a self-scoring tool:
 each respondent answers, sees their own resonance figure, and can download
-their own answers as a CSV. **Nothing is sent anywhere until you turn on
+their own answers as a PDF or a CSV. **Nothing is sent anywhere until you turn on
 collection below.**
 
 ---
@@ -78,13 +78,13 @@ sheet headers and the script row.
 
 ## 3. Make it yours
 
-- **The words.** Every title and statement lives in the `NEEDS` array near the
-  top of the `<script>`. Edit freely.
+- **The words.** All text, in both languages, lives in the `T` object near the
+  top of the `<script>` (`uk` and `en`). `index_uk.html` only redirects to
+  `index.html?lang=uk`, so old links keep working.
 - **The colours.** The palette is at the very top of the `<style>` block, in
-  `:root`. To move from the indigo/gold reflective look to the Beyond Engagement
-  crimson/black/white, change `--ink`, `--gold`, and `--shu`.
-- **The framing text.** Intro, results headline, and footer are plain HTML in
-  the body — rewrite in your own voice.
+  `:root` (`--acc` is the main green). The chart colours are in `chartConfig`.
+- **The framing text.** Intro, results headline, and footer are in the same
+  `T` object — rewrite in your own voice.
 
 ---
 

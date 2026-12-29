@@ -1,472 +1,405 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Ikigai Needs</title>
-<meta name="description" content="A reflective self-portrait based on Mieko Kamiya's needs for a life worth living." />
-<link rel="preconnect" href="https://fonts.googleapis.com" />
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Spectral:ital,wght@0,400;0,500;0,600;1,400&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+<meta name="description" content="A reflective self-portrait based on Mieko Kamiya's needs for a life worth living.">
+<meta property="og:title" content="Ikigai Needs | Потреби ікіґай">
+<meta property="og:description" content="A reflective self-portrait based on Mieko Kamiya's needs. · Рефлексивний самопортрет за потребами Мієко Камії.">
+<meta property="og:url" content="https://aishinlight.github.io/kamiya_based_needs/">
+<meta name="theme-color" content="#E8EEE2">
+<link rel="icon" href="assets/dot-t.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=Manrope:wght@400;500;600;700&family=Noto+Serif+JP:wght@400&display=swap" rel="stylesheet">
+<script src="assets/vendor/chart.umd.js"></script>
 <style>
-  /* ---------- Palette & tokens ---------- */
-  :root{
-    --paper:      #F3E7E4;   /* advent blush ground */
-    --paper-card: #FFFFFF;   /* white sheet */
-    --ink:        #3E3A33;   /* warm brown ink */
-    --ink-soft:   #69625A;   /* softened ink for body */
-    --muted:      #8A8178;   /* captions, anchors */
-    --line:       #D9CDBE;   /* warm hairlines */
-    --gold:       #A24F30;   /* terracotta accent & figure */
-    --gold-soft:  rgba(162,79,48,0.15);
-    --shu:        #A24F30;   /* terracotta */
-    --focus:      #3E3A33;
-    --maxw: 720px;
-  }
+:root{--ink:#343A30;--muted:#5C6656;--body:#434B3D;--line:#CBD5C1;--soft:#DDE4D6;--bg:#E8EEE2;--paper:#fff;--acc:#4F6646;--accd:#38492F;--mid:#9DB08F}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:'Manrope',system-ui,sans-serif;font-size:16px;line-height:1.5}
+a{color:var(--acc)}a:hover{color:var(--accd)}
+:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.top{max-width:640px;margin:0 auto;padding:14px 20px;display:flex;justify-content:space-between;align-items:center;gap:12px}
+.brand{font-size:12px;letter-spacing:.22em;font-weight:600;color:var(--muted)}
+.lang{display:flex;border:1px solid var(--line);border-radius:999px;overflow:hidden;background:var(--paper)}
+.lang button{font:inherit;font-size:13px;font-weight:700;letter-spacing:.08em;border:0;background:none;color:var(--muted);padding:8px 14px;min-height:44px;cursor:pointer}
+.lang button:focus-visible{outline-offset:-4px}
+.lang button[aria-pressed="true"]{background:var(--ink);color:#fff}
+main{max-width:640px;margin:0 auto;padding:0 12px 48px}
+.cover{text-align:center;padding:12px 20px 32px}
+.cover img{width:min(270px,66%);display:block;margin:0 auto}
+.jp{font-family:'Noto Serif JP',serif;font-size:15px;letter-spacing:.28em;color:var(--acc);margin-top:20px}
+h1{margin:4px 0 0;font-family:'Cormorant Garamond',Georgia,serif;font-style:italic;font-weight:600;font-size:clamp(46px,12vw,72px);line-height:1}
+.cover p{font-family:'Cormorant Garamond',Georgia,serif;font-weight:500;font-size:24px;line-height:1.3;margin:12px auto 0;max-width:420px;text-wrap:balance}
+.sheet{position:relative;background:var(--paper);border-radius:6px;box-shadow:0 1px 2px rgba(52,58,48,.06),0 8px 28px rgba(52,58,48,.06);padding:40px 52px 32px;overflow:hidden}
+.stem{position:absolute;bottom:40px;width:26px;height:360px;pointer-events:none;opacity:.9}
+.stem.l{left:4px}.stem.r{right:4px}
+fieldset{border:0;margin:0;padding:0 0 26px;min-width:0}
+fieldset+fieldset{border-top:1px solid var(--soft);padding-top:24px}
+legend{float:left;width:100%;padding:0;display:flex;gap:14px;align-items:baseline;font-size:17px;line-height:1.45;font-weight:500;margin-bottom:14px}
+legend b{font-family:'Cormorant Garamond',Georgia,serif;font-style:italic;font-weight:600;font-size:32px;line-height:.8;color:var(--acc);min-width:20px}
+.scale{clear:both;display:flex;justify-content:space-between;max-width:400px;margin:0 auto}
+.scale label{position:relative;cursor:pointer;width:44px;height:44px;display:flex;align-items:center;justify-content:center}
+.scale input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
+.scale span{width:min(42px,100%);aspect-ratio:1;border-radius:50%;border:1.5px solid var(--mid);display:flex;align-items:center;justify-content:center;font-size:15px;color:var(--muted)}
+.scale label:hover span{background:#F0F4EC}
+.scale input:checked+span{background:var(--acc);border-color:var(--acc);color:#fff;font-weight:700}
+.scale input:focus-visible+span{outline:2px solid var(--ink);outline-offset:2px}
+.ends{display:flex;justify-content:space-between;gap:16px;max-width:400px;margin:8px auto 0;font-size:13px;color:var(--muted)}
+.ends span:last-child{text-align:right}
+.miss legend{color:var(--acc)}
+.msg{color:var(--acc);font-weight:600;text-align:center;margin:0 0 14px}
+.btn{font:inherit;font-weight:600;border-radius:999px;padding:12px 22px;min-height:48px;cursor:pointer;border:1px solid var(--line);background:var(--paper);color:var(--ink)}
+.btn:hover{border-color:var(--muted)}
+.btn.main{background:var(--acc);border-color:var(--acc);color:#fff}
+.btn.main:hover{background:var(--accd)}
+.btn:disabled{opacity:.6;cursor:wait}
+#submitBtn{display:block;width:100%}
+.rhead{position:relative;text-align:center}
+.rhead img{position:absolute;left:50%;top:-6px;transform:translateX(-50%);width:300px;height:104px;opacity:.6;-webkit-mask-image:linear-gradient(transparent,#000 35%,#000 70%,transparent);mask-image:linear-gradient(transparent,#000 35%,#000 70%,transparent)}
+.rhead>*:not(img){position:relative}
+.rhead .jp{margin:0}
+h2{font-family:'Cormorant Garamond',Georgia,serif;font-weight:600;font-size:40px;line-height:1.05;margin:4px 0 0}
+.rhead p{color:var(--body);margin:14px auto 0;max-width:380px;text-wrap:balance}
+.score{text-align:center;margin:18px 0 0;font-family:'Cormorant Garamond',Georgia,serif;color:var(--acc);line-height:1}
+.score b{font-style:italic;font-weight:600;font-size:88px;font-variant-numeric:lining-nums}
+.score span{font-size:28px;color:var(--muted);font-variant-numeric:lining-nums}
+.chart{position:relative;width:100%;max-width:460px;aspect-ratio:1;margin:8px auto 16px}
+.interp{border:1.5px solid var(--mid);border-radius:14px;padding:18px 20px}
+.interp h3{font-family:'Cormorant Garamond',Georgia,serif;font-size:25px;line-height:1.15;font-weight:600;margin:0 0 8px;font-variant-numeric:lining-nums}
+.interp p{margin:0;color:var(--body)}
+.actions{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:24px}
+.foot{font-size:13px;line-height:1.55;color:var(--muted);text-align:center;margin:24px auto 0;padding:0 20px;max-width:560px}
+.foot p{margin:0 0 8px}
+@media(max-width:560px){.sheet{padding:30px 20px 26px}.stem{display:none}.actions .btn{width:100%}h2{font-size:34px}}
+/* PDF: fixed size, so it looks the same from a phone and a computer */
+.pdf{width:720px;padding:8px 24px 0;background:#fff;color:var(--ink);font-size:14px;line-height:1.45}
+.pdf .t{text-align:center}
+.pdf h2{font-size:36px}
+.pdf .date{color:var(--muted);margin-top:4px}
+.pdf .score{margin-top:8px}.pdf .score b{font-size:60px}.pdf .score span{font-size:22px}
+.pdf .web{display:block;width:380px;height:380px;margin:0 auto}
+.pdf .interp{padding:12px 18px}.pdf .interp h3{font-size:21px}
+.pdf table{width:100%;border-collapse:collapse;margin-top:12px}
+.pdf td{border-bottom:1px solid var(--soft);padding:4px 0}
+.pdf td:last-child{text-align:right;font-weight:700;color:var(--acc);white-space:nowrap;padding-left:16px}
+.pdf .foot{font-size:11px;margin-top:12px}.pdf .foot p{margin:0 0 3px}
 
-  *{ box-sizing:border-box; }
-  html{ -webkit-text-size-adjust:100%; }
-  body{
-    margin:0;
-    background:var(--paper);
-    color:var(--ink);
-    font-family:"Inter", system-ui, sans-serif;
-    line-height:1.55;
-  }
-
-  .wrap{ max-width:var(--maxw); margin:0 auto; padding:clamp(28px,6vw,72px) clamp(20px,5vw,40px) 96px; }
-
-  .lang{ display:flex; justify-content:flex-end; align-items:center; gap:6px; margin:0 0 22px;
-         font-family:"Inter",sans-serif; font-size:12px; letter-spacing:0.12em; }
-  .lang a{ color:var(--muted); text-decoration:none; padding:4px 9px; border:1px solid transparent;
-           border-radius:2px; transition:color .15s, border-color .15s; }
-  .lang a:hover{ color:var(--ink); }
-  .lang a[aria-current="true"]{ color:var(--ink); border-color:var(--line); font-weight:600; cursor:default; }
-  .lang .sep{ color:var(--line); }
-
-  /* ---------- Header ---------- */
-  .eyebrow{
-    font-size:13px; letter-spacing:0.14em; text-transform:uppercase;
-    color:var(--gold); font-weight:600; margin:0 0 18px;
-  }
-  .eyebrow .jp{ font-family:"Spectral",serif; letter-spacing:0.05em; text-transform:none; color:var(--ink); }
-  h1{
-    font-family:"Spectral", Georgia, serif;
-    font-weight:500; font-size:clamp(30px,6vw,46px); line-height:1.12;
-    margin:0 0 6px; letter-spacing:-0.01em;
-  }
-  h1 .thin{ font-style:italic; color:var(--ink-soft); }
-  .lede{
-    font-family:"Spectral",serif; font-size:clamp(16px,2.4vw,19px);
-    color:var(--ink-soft); max-width:58ch; margin:20px 0 0;
-  }
-  .note{
-    font-size:13.5px; color:var(--muted); margin:22px 0 0; max-width:60ch;
-  }
-  .rule{ height:1px; background:var(--line); border:0; margin:40px 0; }
-
-  /* ---------- Progress ---------- */
-  .progress{
-    position:sticky; top:0; z-index:20; margin:0 0 8px;
-    background:linear-gradient(var(--paper),var(--paper) 70%, rgba(233,231,222,0));
-    padding:14px 0 10px;
-  }
-  .progress-track{ height:2px; background:var(--line); border-radius:2px; overflow:hidden; }
-  .progress-fill{ height:100%; width:0%; background:var(--gold); transition:width .35s ease; }
-  .progress-label{ font-size:12px; letter-spacing:0.06em; color:var(--muted); margin-top:8px; }
-
-  /* ---------- Items ---------- */
-  .item{
-    background:var(--paper-card);
-    border:1px solid var(--line);
-    border-radius:2px;
-    padding:clamp(20px,4vw,30px);
-    margin:0 0 18px;
-    position:relative;
-  }
-  .item[data-answered="true"]{ border-color:var(--gold); }
-  .item-index{
-    font-family:"Inter",sans-serif; font-size:12px; font-weight:600;
-    letter-spacing:0.12em; color:var(--gold); text-transform:uppercase;
-  }
-  .item-title{
-    font-family:"Inter",sans-serif; font-weight:600; font-size:15px;
-    letter-spacing:0.02em; color:var(--ink); margin:2px 0 12px;
-  }
-  .item-statement{
-    font-family:"Spectral",serif; font-size:clamp(18px,3vw,22px);
-    line-height:1.4; color:var(--ink); margin:0 0 22px; font-weight:400;
-  }
-
-  /* Scale */
-  fieldset.scale{ border:0; margin:0; padding:0; }
-  legend.sr-only{ position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); }
-  .scale-row{ display:flex; gap:6px; }
-  .scale-opt{ flex:1 1 0; }
-  .scale-opt input{ position:absolute; opacity:0; width:1px; height:1px; }
-  .scale-opt label{
-    display:flex; align-items:center; justify-content:center;
-    height:46px; border:1px solid var(--line); border-radius:2px;
-    background:transparent; color:var(--ink-soft);
-    font-size:15px; font-weight:500; cursor:pointer;
-    transition:background .15s, color .15s, border-color .15s, transform .05s;
-    user-select:none;
-  }
-  .scale-opt label:hover{ border-color:var(--gold); color:var(--ink); }
-  .scale-opt input:checked + label{
-    background:var(--ink); color:var(--paper-card); border-color:var(--ink);
-  }
-  .scale-opt input:focus-visible + label{
-    outline:2px solid var(--focus); outline-offset:2px;
-  }
-  .anchors{ display:flex; justify-content:space-between; margin-top:10px; }
-  .anchors span{ font-size:12px; color:var(--muted); letter-spacing:0.02em; }
-
-  /* Optional note */
-  .extra{ margin:26px 0 0; }
-  .extra label{ display:block; font-size:13px; color:var(--muted); margin-bottom:8px; letter-spacing:0.04em; }
-  .extra textarea{
-    width:100%; min-height:84px; resize:vertical; padding:12px 14px;
-    border:1px solid var(--line); border-radius:2px; background:var(--paper-card);
-    font-family:"Spectral",serif; font-size:16px; color:var(--ink);
-  }
-  .extra textarea:focus-visible{ outline:2px solid var(--focus); outline-offset:1px; }
-
-  .consent{ display:none; align-items:flex-start; gap:10px; margin:22px 0 0; font-size:13px; color:var(--ink-soft); }
-  .consent.show{ display:flex; }
-  .consent input{ margin-top:3px; }
-
-  /* Submit */
-  .actions{ margin:30px 0 0; }
-  .btn{
-    font-family:"Inter",sans-serif; font-weight:600; font-size:15px;
-    letter-spacing:0.03em; padding:15px 30px; border-radius:2px; cursor:pointer;
-    border:1px solid var(--ink); background:var(--ink); color:var(--paper);
-    transition:opacity .15s, transform .05s;
-  }
-  .btn:hover{ opacity:.9; }
-  .btn:active{ transform:translateY(1px); }
-  .btn:disabled{ opacity:.4; cursor:not-allowed; }
-  .btn.ghost{ background:transparent; color:var(--ink); }
-  .btn-row{ display:flex; flex-wrap:wrap; gap:12px; align-items:center; }
-  .validation{ font-size:13.5px; color:var(--shu); margin:14px 0 0; min-height:1em; }
-
-  /* ---------- Results ---------- */
-  #results{ display:none; }
-  #results.show{ display:block; animation:rise .6s ease both; }
-  @keyframes rise{ from{ opacity:0; transform:translateY(14px);} to{ opacity:1; transform:none;} }
-
-  .result-head{ text-align:center; margin:0 0 8px; }
-  .result-head h2{
-    font-family:"Spectral",serif; font-weight:500; font-size:clamp(26px,5vw,38px);
-    margin:0 0 6px;
-  }
-  .result-head p{ color:var(--ink-soft); font-family:"Spectral",serif; font-size:17px; margin:0 auto; max-width:52ch; }
-
-  .figure-wrap{ display:flex; justify-content:center; margin:8px 0 4px; }
-  svg.radar{ width:min(440px,100%); height:auto; overflow:visible; }
-  .axis-label{ font-family:"Inter",sans-serif; font-size:11.5px; fill:var(--ink-soft); font-weight:500; }
-  .axis-val{ font-family:"Inter",sans-serif; font-size:11px; fill:var(--gold); font-weight:600; }
-
-  .summary{ text-align:center; margin:6px 0 30px; }
-  .summary .big{ font-family:"Spectral",serif; font-size:40px; color:var(--ink); line-height:1; }
-  .summary .big small{ font-size:18px; color:var(--muted); }
-  .summary .cap{ font-size:13px; letter-spacing:0.08em; color:var(--muted); text-transform:uppercase; margin-top:6px; }
-
-  .reflect{ background:var(--paper-card); border:1px solid var(--line); border-radius:2px; padding:24px clamp(20px,4vw,28px); margin:0 0 22px; }
-  .reflect h3{ font-family:"Inter",sans-serif; font-size:12px; letter-spacing:0.12em; text-transform:uppercase; color:var(--gold); margin:0 0 14px; }
-  .reflect .line{ display:flex; justify-content:space-between; gap:16px; padding:9px 0; border-bottom:1px dashed var(--line); font-size:15px; }
-  .reflect .line:last-child{ border-bottom:0; }
-  .reflect .line b{ font-weight:500; color:var(--ink); }
-  .reflect .line span{ color:var(--ink-soft); text-align:right; }
-
-  .status{ font-size:13px; color:var(--muted); text-align:center; margin:16px 0 0; min-height:1em; }
-
-  footer{ margin-top:60px; text-align:center; font-size:12.5px; color:var(--muted); }
-  footer a{ color:var(--ink-soft); }
-
-  @media (max-width:520px){
-    .scale-opt label{ height:42px; font-size:14px; }
-    .scale-row{ gap:4px; }
-  }
-  @media (prefers-reduced-motion:reduce){
-    *{ animation:none !important; transition:none !important; }
-  }
+.cover p{max-width:470px;font-size:22px}
+.cover .note{font-family:inherit;font-size:16px;line-height:1.55;font-weight:400;color:var(--body);max-width:500px}
+.progress{margin-bottom:26px;font-size:13px;color:var(--muted)}
+.track{height:3px;border-radius:2px;background:var(--soft);margin-bottom:8px}
+.track div{height:3px;border-radius:2px;background:var(--acc);width:0;transition:width .3s}
+.nt{display:block;font-family:'Cormorant Garamond',Georgia,serif;font-weight:600;font-size:26px;line-height:1.1;margin-bottom:6px}
+.cap{text-align:center;font-size:14px;color:var(--muted);margin:4px 0 0}
+.interp div{display:flex;justify-content:space-between;gap:16px;padding:7px 0;border-bottom:1px solid var(--soft)}
+.interp div:last-child{border-bottom:0;padding-bottom:0}
+.interp div b{color:var(--acc);white-space:nowrap}
+.consent{display:flex;gap:12px;font-size:15px;margin:0 0 18px;cursor:pointer}
+.consent input{width:22px;height:22px;flex-shrink:0;accent-color:var(--acc)}
+.link{font:inherit;font-size:14px;background:none;border:0;color:var(--muted);text-decoration:underline;cursor:pointer;min-height:44px;display:block;margin:8px auto 0}
+.status{text-align:center;font-size:14px;color:var(--muted);margin:8px 0 0}
+.pdf .cap{margin:14px 0 0}.pdf td{padding:5px 0;line-height:1.35}.pdf td b{font-weight:700}.pdf td span{color:var(--body);font-size:13px}
+.pdf .web{width:370px;height:370px}
 </style>
 </head>
 <body>
-<div class="wrap">
-
-  <nav class="lang" aria-label="Language">
-    <a href="index.html" aria-current="true">EN</a>
-    <span class="sep">·</span>
-    <a href="index_uk.html" lang="uk">УК</a>
-  </nav>
-
-  <!-- ============ INTRO + FORM ============ -->
-  <header>
-    <p class="eyebrow"><span class="jp">生きがい</span> · ikigai · rediscover yourself</p>
-    <h1>Ikigai <span class="thin">Needs</span></h1>
-    <p class="lede">Eight quiet questions, drawn from Mieko Kamiya's study of what makes a life feel worth living. There are no good or high answers — only your own, honestly given.</p>
-    <p class="note">Read each statement and mark how true it feels for you right now, from 1 (not at all) to 7 (completely). At the end you'll see the shape your answers make — a reflection, not a score.</p>
-  </header>
-
-  <hr class="rule" />
-
+<header class="top">
+  <span class="brand">IKIGAI YOUR LIFE</span>
+  <div class="lang" role="group" aria-label="Мова / Language">
+    <button type="button" data-lang="uk" lang="uk" aria-label="Українська">УКР</button>
+    <button type="button" data-lang="en" lang="en" aria-label="English">EN</button>
+  </div>
+</header>
+<main>
   <form id="survey" novalidate>
-    <div class="progress" aria-hidden="true">
-      <div class="progress-track"><div class="progress-fill" id="pfill"></div></div>
-      <div class="progress-label"><span id="pcount">0</span> of 8 answered</div>
+    <div class="cover">
+      <img src="assets/wash-green.png" alt="">
+      <div class="jp" lang="ja">生きがい</div>
+      <h1 data-t="title"></h1>
+      <p data-t="lede"></p>
+      <p class="note" data-t="note"></p>
     </div>
-
-    <div id="items"></div>
-
-    <label class="consent" id="consentBox">
-      <input type="checkbox" id="consent" />
-      <span>I'm happy for my anonymous answers to be shared with the researcher to help develop this work.</span>
-    </label>
-
-    <div class="actions">
-      <button type="submit" class="btn" id="submitBtn">See my results</button>
-      <p class="validation" id="validation" role="alert"></p>
+    <div class="sheet">
+      <img class="stem l" src="assets/stem-left.png" alt=""><img class="stem r" src="assets/stem-right.png" alt="">
+      <div class="progress"><div class="track"><div id="pfill"></div></div><span id="pcount"></span></div>
+      <div id="questions"></div>
+      <label class="consent" id="consentBox" hidden><input type="checkbox" id="consent"><span data-t="consent"></span></label>
+      <p class="msg" id="msg" role="alert" hidden></p>
+      <button class="btn main" id="submitBtn" type="submit" data-t="submit"></button>
     </div>
   </form>
 
-  <!-- ============ RESULTS ============ -->
-  <section id="results" aria-live="polite">
-    <div class="result-head">
-      <h2>Your result</h2>
-      <p>This is the shape your answers made today. Notice where it reaches out, and where it draws in.</p>
+  <section id="result" hidden>
+    <div class="sheet">
+      <img class="stem l" src="assets/stem-left.png" alt=""><img class="stem r" src="assets/stem-right.png" alt="">
+      <div class="rhead">
+        <img src="assets/wash-t.png" alt="" style="opacity:.35">
+        <div class="jp" lang="ja">生きがい</div>
+        <h2 id="rtitle" tabindex="-1" data-t="rtitle"></h2>
+        <p data-t="rsub"></p>
+      </div>
+      <div class="chart"><canvas id="radar" role="img"></canvas></div>
+      <div class="score" style="margin-top:0"><b id="avg"></b> <span>/ 7</span></div>
+      <p class="cap" data-t="avgcap" style="margin-bottom:22px"></p>
+      <div class="interp"><h3 data-t="fell"></h3><section id="breakdown"></section></div>
+      <div class="actions">
+        <button class="btn main" id="pdfBtn" type="button" data-t="pdf"></button>
+        <button class="btn" id="restartBtn" type="button" data-t="restart"></button>
+      </div>
+      <button class="link" id="csvBtn" type="button" data-t="csv"></button>
+      <p class="msg" id="pdfMsg" role="alert" style="margin:14px 0 0" hidden></p>
+      <p class="status" id="status" role="status"></p>
     </div>
-
-    <div class="figure-wrap">
-      <svg class="radar" id="radar" viewBox="0 0 400 400" role="img" aria-label="Octagon figure showing your eight scores"></svg>
-    </div>
-
-    <div class="summary">
-      <div class="big" id="avg">—<small>/7</small></div>
-      <div class="cap">average across the eight</div>
-    </div>
-
-    <div class="reflect">
-      <h3>Where your answers fell</h3>
-      <div id="breakdown"></div>
-    </div>
-
-    <div class="btn-row">
-      <button class="btn ghost" id="downloadBtn" type="button">Download my answers (CSV)</button>
-      <button class="btn ghost" id="restartBtn" type="button">Start again</button>
-    </div>
-    <p class="status" id="status"></p>
   </section>
-
-  <footer>
-    Based on Mieko Kamiya (神谷美恵子), <em>Ikigai ni tsuite</em> (生きがいについて, "On the Meaning of Life"), 1966.<br />
-    A reflective instrument — not a clinical or validated psychometric measure.
-  </footer>
-</div>
+  <footer class="foot" id="foot"></footer>
+</main>
 
 <script>
-/* ============================================================
-   CONFIG
-   ------------------------------------------------------------
-   To collect responses centrally, paste your Google Apps Script
-   Web App URL below (see README). Leave "" for self-scoring only.
-   ============================================================ */
-const COLLECT_ENDPOINT = ""; // e.g. "https://script.google.com/macros/s/AKfy.../exec"
+/* To collect responses, paste your Google Apps Script Web App URL here (see README).
+   Щоб збирати відповіді, вставте сюди URL вашого Google Apps Script (див. README). */
+const COLLECT_ENDPOINT = "";
 
-/* The eight needs, in order. Titles + statements are yours to edit. */
-const NEEDS = [
-  { key:"life_satisfaction", title:"Life Satisfaction",
-    text:"My daily life feels full, alive and moving forward." },
-  { key:"bright_future", title:"A Bright Future",
-    text:"I have things to look forward to and feel hopeful about the possibilities ahead." },
-  { key:"change_growth", title:"Change and Growth",
-    text:"I continue to discover new things and experience change and growth in my life." },
-  { key:"resonance", title:"Resonance",
-    text:"I experience meaningful connections with others and feel that my presence is needed." },
-  { key:"freedom", title:"Freedom",
-    text:"I feel able to make meaningful choices about how I live, even within the limitations of my circumstances." },
-  { key:"self_actualisation", title:"Self-actualisation",
-    text:"I use my unique abilities and creativity to bring something of my own into the world." },
-  { key:"meaning_value", title:"Meaning & Value",
-    text:"I feel that my life has meaning, inherent value and value to others." },
-  { key:"purpose", title:"Purpose",
-    text:"I feel that there is a role or purpose in life that is uniquely mine to fulfil." },
-];
-/* Short labels for the octagon vertices */
-const SHORT = ["Life\nSatisfaction","Bright\nFuture","Change &\nGrowth","Resonance","Freedom","Self-\nactualisation","Meaning\n& Value","Purpose"];
+/* Keys stay in English: they match the Google Sheet columns. */
+const KEYS = ['life_satisfaction','bright_future','change_growth','resonance','freedom','self_actualisation','meaning_value','purpose'];
 
-/* ---------- Build the form ---------- */
-const itemsEl = document.getElementById("items");
-NEEDS.forEach((n, i) => {
-  const opts = [1,2,3,4,5,6,7].map(v => `
-    <div class="scale-opt">
-      <input type="radio" id="${n.key}_${v}" name="${n.key}" value="${v}" />
-      <label for="${n.key}_${v}">${v}</label>
-    </div>`).join("");
-  itemsEl.insertAdjacentHTML("beforeend", `
-    <div class="item" data-key="${n.key}" data-answered="false">
-      <div class="item-index">${String(i+1).padStart(2,"0")} / 08</div>
-      <div class="item-title">${n.title}</div>
-      <p class="item-statement">${n.text}</p>
-      <fieldset class="scale">
-        <legend class="sr-only">${n.title}: ${n.text}</legend>
-        <div class="scale-row">${opts}</div>
-        <div class="anchors"><span>Not at all true</span><span>Completely true</span></div>
-      </fieldset>
-    </div>`);
-});
+const T = {
+  uk: {
+    title: 'Потреби ікіґай',
+    lede: 'Вісім запитань, що постали з праці психіатрині Мієко Камії про те, що робить життя вартим проживання. Тут немає «правильних» відповідей — лише Ваші власні дані.',
+    note: 'Прочитайте кожне твердження й позначте, наскільки воно правдиве для Вас саме зараз — від 1 (зовсім ні) до 7 (цілком так). Наприкінці Ви побачите форму, яку утворюють Ваші відповіді: це ситуація в цей момент, а не оцінка.',
+    progress: n => `Опрацьовано ${n} з 8`,
+    lo: 'Зовсім ні', hi: 'Цілком так',
+    consent: 'Я не заперечую, щоб мої анонімні відповіді були передані дослідниці для розвитку цієї роботи.',
+    submit: 'Побачити свій результат →',
+    miss: n => `Будь ласка, дайте відповідь на всі вісім — ще не заповнено: ${n}.`,
+    needConsent: 'Будь ласка, позначте згоду, щоб поділитися відповідями.',
+    rtitle: 'Ваш результат',
+    rsub: 'Це форма, яку сьогодні утворили Ваші відповіді. Зверніть увагу, де вона тягнеться назовні, а де стискається.',
+    avgcap: 'середнє за вісьмома', fell: 'Як розподілилися Ваші відповіді',
+    pdf: 'Зберегти у PDF', pdfBusy: 'Готую PDF…', pdfErr: 'Не вдалося створити PDF. Спробуйте ще раз.',
+    restart: 'Почати спочатку', csv: 'Завантажити мої відповіді (CSV)', csvHead: 'потреба,оцінка', csvTime: 'час',
+    chart: 'Восьмикутник, що показує Ваші вісім оцінок', locale: 'uk-UA',
+    sending: 'Надсилаємо Ваші відповіді…', sent: 'Дякуємо — Ваші відповіді надіслано анонімно.', notSent: 'Ваш результат показано вище. (Надіслати не вдалося — це не проблема.)',
+    foot: ['За працею Мієко Камії (神谷美恵子, Kamiya Mieko), «Ікіґай ні цуйте» (生きがいについて, «Про сенс життя»), 1966.', 'Рефлексивний інструмент, а не клінічна чи валідована психометрична методика.'],
+    needs: [
+      ['Задоволеність життям','Моє щоденне життя відчувається наповненим, живим і таким, що рухається вперед.'],
+      ['Світло майбутнього','Я маю на що чекати з нетерпінням і з надією дивлюся на можливості, що попереду.'],
+      ['Зміни й зростання','Я продовжую відкривати нове й переживати зміни та зростання у своєму житті.'],
+      ['Резонанс',"Я маю значущі зв'язки з іншими й відчуваю, що моя присутність потрібна."],
+      ['Свобода','Я відчуваю здатність робити вибір щодо того, як мені жити, навіть у межах обмежень моїх обставин.'],
+      ['Самореалізація','Я використовую свої унікальні здібності й творчість, щоб привнести у світ щось своє.'],
+      ['Сенс і цінність','Моє життя є значущим і цінним.'],
+      ['Призначення','Я відчуваю, що в житті є роль або призначення, яке саме мені належить втілити.']],
+    axes: ['Задоволеність\nжиттям','Світло\nмайбутнього','Зміни й\nзростання','Резонанс','Свобода','Само-\nреалізація','Сенс і\nцінність','Призначення']
+  },
+  en: {
+    title: 'Ikigai Needs',
+    lede: "Eight quiet questions, drawn from Mieko Kamiya's study of what makes a life feel worth living. There are no good or high answers — only your own, honestly given.",
+    note: "Read each statement and mark how true it feels for you right now, from 1 (not at all) to 7 (completely). At the end you'll see the shape your answers make — a reflection, not a score.",
+    progress: n => `${n} of 8 answered`,
+    lo: 'Not at all true', hi: 'Completely true',
+    consent: "I'm happy for my anonymous answers to be shared with the researcher to help develop this work.",
+    submit: 'See my results →',
+    miss: n => `Please answer all eight — ${n} still to go.`,
+    needConsent: 'Please tick the box to share your answers.',
+    rtitle: 'Your result',
+    rsub: 'This is the shape your answers made today. Notice where it reaches out, and where it draws in.',
+    avgcap: 'average across the eight', fell: 'Where your answers fell',
+    pdf: 'Save as PDF', pdfBusy: 'Preparing PDF…', pdfErr: 'The PDF could not be created. Please try again.',
+    restart: 'Start again', csv: 'Download my answers (CSV)', csvHead: 'need,score', csvTime: 'timestamp',
+    chart: 'Octagon figure showing your eight scores', locale: 'en-GB',
+    sending: 'Sharing your answers…', sent: 'Thank you — your answers were shared anonymously.', notSent: "Your reflection is shown above. (Sharing didn't go through — that's okay.)",
+    foot: ['Based on Mieko Kamiya (神谷美恵子), <i>Ikigai ni tsuite</i> (生きがいについて, “On the Meaning of Life”), 1966.', 'A reflective instrument — not a clinical or validated psychometric measure.'],
+    needs: [
+      ['Life Satisfaction','My daily life feels full, alive and moving forward.'],
+      ['A Bright Future','I have things to look forward to and feel hopeful about the possibilities ahead.'],
+      ['Change and Growth','I continue to discover new things and experience change and growth in my life.'],
+      ['Resonance','I experience meaningful connections with others and feel that my presence is needed.'],
+      ['Freedom','I feel able to make meaningful choices about how I live, even within the limitations of my circumstances.'],
+      ['Self-actualisation','I use my unique abilities and creativity to bring something of my own into the world.'],
+      ['Meaning & Value','I feel that my life has meaning, inherent value and value to others.'],
+      ['Purpose','I feel that there is a role or purpose in life that is uniquely mine to fulfil.']],
+    axes: ['Life\nSatisfaction','Bright\nFuture','Change &\nGrowth','Resonance','Freedom','Self-\nactualisation','Meaning\n& Value','Purpose']
+  }
+};
 
-/* Show consent line only when collection is on */
-if (COLLECT_ENDPOINT) document.getElementById("consentBox").classList.add("show");
+const $ = id => document.getElementById(id);
+const answers = Array(8).fill(null);
+let chart = null, checked = false, pdfBusy = false;
 
-/* ---------- Progress ---------- */
-const pfill = document.getElementById("pfill");
-const pcount = document.getElementById("pcount");
-function answeredCount(){
-  return NEEDS.filter(n => document.querySelector(`input[name="${n.key}"]:checked`)).length;
+let lang = new URLSearchParams(location.search).get('lang');
+if (!T[lang]) { try { lang = localStorage.getItem('ikigaiNeeds:lang'); } catch (e) {} }
+if (!T[lang]) lang = 'en';
+
+const missing = () => answers.filter(a => !a).length;
+const avgText = () => { const s = (answers.reduce((a, b) => a + b, 0) / 8).toFixed(1); return lang === 'uk' ? s.replace('.', ',') : s; };
+const footHTML = () => T[lang].foot.map(p => `<p>${p}</p>`).join('');
+
+function chartConfig(extra, size) {
+  return {
+    type: 'radar',
+    data: { labels: T[lang].axes.map(s => s.split('\n')), datasets: [{ data: [...answers], fill: true,
+      backgroundColor: 'rgba(157,176,143,.38)', borderColor: '#4F6646', borderWidth: 2,
+      pointBackgroundColor: '#4F6646', pointBorderColor: '#fff', pointBorderWidth: 2, pointRadius: 5 }] },
+    options: { responsive: true, maintainAspectRatio: false, layout: { padding: 14 }, plugins: { legend: { display: false }, tooltip: { displayColors: false } },
+      scales: { r: { min: 0, max: 7, ticks: { stepSize: 1, display: false }, grid: { color: '#DDE4D6' }, angleLines: { color: '#DDE4D6' },
+        pointLabels: { font: { size, family: 'Manrope' }, color: '#5C6656' } } }, ...extra }
+  };
 }
-document.getElementById("survey").addEventListener("change", e => {
-  if (e.target.matches('input[type="radio"]')){
-    const item = e.target.closest(".item");
-    if (item) item.dataset.answered = "true";
-  }
-  const c = answeredCount();
-  pcount.textContent = c;
-  pfill.style.width = (c/NEEDS.length*100) + "%";
+
+function renderQuestions() {
+  const t = T[lang];
+  $('questions').innerHTML = t.needs.map(([name, text], i) => `
+    <fieldset id="f${i}" class="${checked && !answers[i] ? 'miss' : ''}">
+      <legend><b>${i + 1}</b><span><span class="nt">${name}</span>${text}</span></legend>
+      <div class="scale">${[1, 2, 3, 4, 5, 6, 7].map(n => `<label><input type="radio" name="q${i}" value="${n}"${answers[i] === n ? ' checked' : ''} aria-label="${n}${n === 1 ? ' — ' + t.lo : n === 7 ? ' — ' + t.hi : ''}"><span aria-hidden="true">${n}</span></label>`).join('')}</div>
+      <div class="ends" aria-hidden="true"><span>${t.lo}</span><span>${t.hi}</span></div>
+    </fieldset>`).join('');
+}
+
+function renderProgress() {
+  const n = missing();
+  $('pcount').textContent = T[lang].progress(8 - n);
+  $('pfill').style.width = (8 - n) / 8 * 100 + '%';
+  $('msg').hidden = !(checked && n);
+  $('msg').textContent = T[lang].miss(n);
+}
+
+function renderResult() {
+  const t = T[lang];
+  $('avg').textContent = avgText();
+  $('breakdown').innerHTML = t.needs.map(([name], i) => [name, answers[i]]).sort((a, b) => b[1] - a[1])
+    .map(([name, v]) => `<div><span>${name}</span><b>${v} / 7</b></div>`).join('');
+  $('radar').setAttribute('aria-label', t.chart);
+  if (chart) chart.destroy();
+  chart = window.Chart ? new Chart($('radar'), chartConfig({}, innerWidth < 480 ? 11 : 13)) : null;
+}
+
+function render() {
+  const t = T[lang];
+  document.documentElement.lang = lang;
+  document.title = t.title;
+  document.querySelectorAll('[data-t]').forEach(e => { e.textContent = t[e.dataset.t]; });
+  document.querySelectorAll('[data-lang]').forEach(b => b.setAttribute('aria-pressed', b.dataset.lang === lang));
+  $('foot').innerHTML = footHTML();
+  $('pdfMsg').hidden = true; $('status').textContent = '';
+  $('consentBox').hidden = !COLLECT_ENDPOINT;
+  renderQuestions(); renderProgress();
+  if (!$('result').hidden) renderResult();
+}
+
+document.querySelectorAll('[data-lang]').forEach(b => b.addEventListener('click', () => {
+  if (pdfBusy) return;
+  lang = b.dataset.lang;
+  try { localStorage.setItem('ikigaiNeeds:lang', lang); } catch (e) {}
+  try { history.replaceState(null, '', '?lang=' + lang); } catch (e) {}
+  render();
+}));
+
+$('questions').addEventListener('change', e => {
+  const i = +e.target.name.slice(1);
+  answers[i] = +e.target.value;
+  $('f' + i).classList.remove('miss');
+  renderProgress();
 });
 
-/* ---------- Submit ---------- */
-const form = document.getElementById("survey");
-const validation = document.getElementById("validation");
-let scores = {};
-
-form.addEventListener("submit", e => {
+$('survey').addEventListener('submit', e => {
   e.preventDefault();
-  validation.textContent = "";
-  const missing = NEEDS.filter(n => !document.querySelector(`input[name="${n.key}"]:checked`));
-  if (missing.length){
-    validation.textContent = `Please answer all eight — ${missing.length} still to go.`;
-    document.querySelector(`.item[data-key="${missing[0].key}"]`).scrollIntoView({behavior:"smooth", block:"center"});
+  const first = answers.findIndex(a => !a);
+  if (first >= 0) {
+    checked = true;
+    answers.forEach((a, i) => $('f' + i).classList.toggle('miss', !a));
+    renderProgress();
+    $('f' + first).scrollIntoView({ block: 'center' });
+    $('f' + first).querySelector('input').focus({ preventScroll: true });
     return;
   }
-  if (COLLECT_ENDPOINT && !document.getElementById("consent").checked){
-    validation.textContent = "Please tick the box to share your answers, or leave collection off.";
+  if (COLLECT_ENDPOINT && !$('consent').checked) {
+    $('msg').textContent = T[lang].needConsent; $('msg').hidden = false;
     return;
   }
-  scores = {};
-  NEEDS.forEach(n => scores[n.key] = +document.querySelector(`input[name="${n.key}"]:checked`).value);
-  renderResults();
+  $('survey').hidden = true;
+  $('result').hidden = false;
+  renderResult();
+  scrollTo(0, 0);
+  $('rtitle').focus({ preventScroll: true });
   if (COLLECT_ENDPOINT) submitToSheet();
 });
 
-/* ---------- Results ---------- */
-function renderResults(){
-  const vals = NEEDS.map(n => scores[n.key]);
-  const avg = (vals.reduce((a,b)=>a+b,0)/vals.length);
-  document.getElementById("avg").innerHTML = avg.toFixed(1) + '<small>/7</small>';
+$('restartBtn').addEventListener('click', () => {
+  answers.fill(null); checked = false; $('consent').checked = false;
+  $('result').hidden = true; $('survey').hidden = false;
+  render(); scrollTo(0, 0);
+});
 
-  drawRadar(vals);
-
-  // breakdown, sorted highest first
-  const rows = NEEDS.map(n => ({title:n.title, v:scores[n.key]}))
-                    .sort((a,b)=> b.v - a.v);
-  document.getElementById("breakdown").innerHTML = rows.map(r =>
-    `<div class="line"><b>${r.title}</b><span>${r.v} / 7</span></div>`).join("");
-
-  form.style.display = "none";
-  document.querySelector("header .note").style.display = "none";
-  const res = document.getElementById("results");
-  res.classList.add("show");
-  res.scrollIntoView({behavior:"smooth", block:"start"});
+function submitToSheet() {
+  $('status').textContent = T[lang].sending;
+  const payload = { timestamp: new Date().toISOString(), note: '' };
+  KEYS.forEach((k, i) => { payload[k] = answers[i]; });
+  fetch(COLLECT_ENDPOINT, { method: 'POST', mode: 'no-cors', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(payload) })
+    .then(() => { $('status').textContent = T[lang].sent; })
+    .catch(() => { $('status').textContent = T[lang].notSent; });
 }
 
-/* ---------- Octagon radar (hand-drawn SVG) ---------- */
-function drawRadar(vals){
-  const svg = document.getElementById("radar");
-  const cx=200, cy=200, maxR=125, N=8, MAX=7;
-  const ang = i => (-90 + i*(360/N)) * Math.PI/180;
-  const pt = (i, r) => [cx + r*Math.cos(ang(i)), cy + r*Math.sin(ang(i))];
-  let s = "";
-
-  // grid rings (levels 2..7 shown lightly, plus outer)
-  for (let lvl=1; lvl<=MAX; lvl++){
-    const r = maxR * lvl/MAX;
-    const poly = Array.from({length:N}, (_,i)=> pt(i,r).join(",")).join(" ");
-    const isOuter = lvl===MAX;
-    s += `<polygon points="${poly}" fill="none" stroke="var(--line)" stroke-width="${isOuter?1.4:0.8}" opacity="${isOuter?0.9:0.5}"/>`;
-  }
-  // axes
-  for (let i=0;i<N;i++){
-    const [x,y]=pt(i,maxR);
-    s += `<line x1="${cx}" y1="${cy}" x2="${x}" y2="${y}" stroke="var(--line)" stroke-width="0.8" opacity="0.6"/>`;
-  }
-  // data polygon
-  const dataPts = vals.map((v,i)=> pt(i, maxR*v/MAX));
-  const poly = dataPts.map(p=>p.join(",")).join(" ");
-  s += `<polygon points="${poly}" fill="var(--gold-soft)" stroke="var(--gold)" stroke-width="2"
-          style="transform-origin:${cx}px ${cy}px; animation:grow .7s ease both"/>`;
-  // vertices
-  dataPts.forEach(p => { s += `<circle cx="${p[0]}" cy="${p[1]}" r="3.2" fill="var(--gold)"/>`; });
-
-  // labels + values
-  for (let i=0;i<N;i++){
-    const [lx,ly]=pt(i, maxR+30);
-    const anchor = Math.abs(Math.cos(ang(i)))<0.3 ? "middle" : (Math.cos(ang(i))>0 ? "start" : "end");
-    const lines = SHORT[i].split("\n");
-    const dyStart = -( (lines.length-1) * 6 );
-    const label = lines.map((ln,k)=>`<tspan x="${lx}" dy="${k===0?dyStart:12}">${ln}</tspan>`).join("");
-    s += `<text class="axis-label" x="${lx}" y="${ly}" text-anchor="${anchor}">${label}</text>`;
-    const [vx,vy]=pt(i, maxR*vals[i]/MAX);
-    s += `<text class="axis-val" x="${vx}" y="${vy - 8}" text-anchor="middle">${vals[i]}</text>`;
-  }
-  svg.innerHTML = s +
-    `<style>@keyframes grow{from{transform:scale(0.02);opacity:0}to{transform:scale(1);opacity:1}}
-     @media (prefers-reduced-motion:reduce){polygon{animation:none!important}}</style>`;
-}
-
-/* ---------- CSV download ---------- */
-document.getElementById("downloadBtn").addEventListener("click", () => {
-  const ts = new Date().toISOString();
-  let csv = "need,score\n";
-  NEEDS.forEach(n => csv += `${n.title.replace(/,/g,"")},${scores[n.key]}\n`);
-  const note = (document.getElementById("reflection")?.value||"").replace(/"/g,'""');
-  csv += `\ntimestamp,${ts}\nnote,"${note}"\n`;
-  const blob = new Blob([csv], {type:"text/csv"});
-  const a = document.createElement("a");
-  a.href = URL.createObjectURL(blob);
-  a.download = "my-ikigai-reflection.csv";
+$('csvBtn').addEventListener('click', () => {
+  const t = T[lang];
+  const csv = t.csvHead + '\n' + t.needs.map(([n], i) => `${n},${answers[i]}`).join('\n') + `\n\n${t.csvTime},${new Date().toISOString()}\n`;
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob(['\uFEFF' + csv], { type: 'text/csv;charset=utf-8' }));
+  a.download = 'ikigai-needs.csv';
   a.click();
-  URL.revokeObjectURL(a.href);
+  setTimeout(() => URL.revokeObjectURL(a.href), 1000);
 });
 
-/* ---------- Restart ---------- */
-document.getElementById("restartBtn").addEventListener("click", () => {
-  form.reset();
-  NEEDS.forEach(n => { const it=document.querySelector(`.item[data-key="${n.key}"]`); if(it) it.dataset.answered="false"; });
-  pcount.textContent="0"; pfill.style.width="0%";
-  document.getElementById("results").classList.remove("show");
-  document.querySelector("header .note").style.display="";
-  form.style.display=""; validation.textContent="";
-  document.getElementById("status").textContent="";
-  window.scrollTo({top:0, behavior:"smooth"});
-});
-
-/* ---------- Optional: send to Google Sheet ---------- */
-function submitToSheet(){
-  const status = document.getElementById("status");
-  status.textContent = "Sharing your answers…";
-  const payload = { timestamp:new Date().toISOString(), note:document.getElementById("reflection")?.value||"" };
-  NEEDS.forEach(n => payload[n.key] = scores[n.key]);
-  fetch(COLLECT_ENDPOINT, {
-    method:"POST",
-    mode:"no-cors",
-    headers:{ "Content-Type":"text/plain;charset=utf-8" }, // avoids CORS preflight with Apps Script
-    body:JSON.stringify(payload)
-  }).then(() => { status.textContent = "Thank you — your answers were shared anonymously."; })
-    .catch(() => { status.textContent = "Your reflection is shown above. (Sharing didn't go through — that's okay.)"; });
+/* ---------- PDF: made in the browser, nothing is sent anywhere ---------- */
+function loadPdfLib() {
+  return window.html2pdf ? Promise.resolve() : new Promise((ok, no) => {
+    const s = document.createElement('script');
+    s.src = 'assets/vendor/html2pdf.bundle.min.js'; s.onload = ok; s.onerror = no;
+    document.head.appendChild(s);
+  });
 }
+function chartImage() {
+  const c = document.createElement('canvas');
+  c.width = c.height = 460;
+  const ch = new Chart(c, chartConfig({ responsive: false, animation: false, devicePixelRatio: 3 }, 14));
+  const url = ch.toBase64Image();
+  ch.destroy();
+  return url;
+}
+$('pdfBtn').addEventListener('click', async () => {
+  if (pdfBusy) return;
+  pdfBusy = true;
+  const t = T[lang], btn = $('pdfBtn');
+  btn.disabled = true; btn.textContent = t.pdfBusy; $('pdfMsg').hidden = true;
+  try {
+    await loadPdfLib();
+    await document.fonts.ready;
+    const el = document.createElement('div');
+    el.className = 'pdf';
+    el.innerHTML = `
+      <div class="t"><h2>${t.title}</h2>
+        <div class="date">${new Date().toLocaleDateString(t.locale, { day: 'numeric', month: 'long', year: 'numeric' })}</div></div>
+      <img class="web" src="${chartImage()}" alt="">
+      <div class="score" style="margin-top:0"><b>${avgText()}</b> <span>/ 7</span></div>
+      <p class="cap">${t.avgcap}</p>
+      <table>${t.needs.map(([n, s], i) => `<tr><td><b>${n}</b><br><span>${s}</span></td><td>${answers[i]} / 7</td></tr>`).join('')}</table>
+      <div class="foot">${footHTML()}</div>`;
+    await html2pdf().set({ margin: 8, filename: `ikigai-needs-${lang}.pdf`, image: { type: 'jpeg', quality: .95 },
+      html2canvas: { scale: 2, backgroundColor: '#ffffff', scrollX: 0, scrollY: 0, logging: false },
+      jsPDF: { unit: 'mm', format: 'a4', orientation: 'portrait' } }).from(el).save();
+  } catch (e) {
+    $('pdfMsg').textContent = t.pdfErr; $('pdfMsg').hidden = false;
+  } finally {
+    pdfBusy = false; btn.disabled = false; btn.textContent = t.pdf;
+  }
+});
+
+render();
 </script>
 </body>
 </html>
